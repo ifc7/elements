@@ -43,10 +43,15 @@
           "title": "Usage with Angular",
           "uri": "docs/getting-started/elements/angular.md"
         },
-          {
+        {
           "type": "item",
           "title": "Elements Configuration Options",
           "uri": "docs/getting-started/elements/elements-options.md"
+        },
+        {
+          "type": "item",
+          "title": "JsonSchema Configuration Options",
+          "uri": "docs/getting-started/elements/json-schema-options.md"
         }
       ]
     },

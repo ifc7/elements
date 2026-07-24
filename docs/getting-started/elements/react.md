@@ -74,9 +74,53 @@ yarn start
 
 And you should see the API reference documentation for the Zoom API.
 
+## JSON Schema documents
+
+Elements can also render standalone JSON Schema documents with the `JsonSchema` component. It mirrors the `API` experience: sidebar navigation, overview page, and one page per `$defs` / `definitions` entry.
+
+```jsx
+import React from 'react';
+
+import { JsonSchema } from '@stoplight/elements';
+import '@stoplight/elements/styles.min.css';
+
+function App() {
+  return (
+    <div className="App">
+      <JsonSchema
+        schemaDescriptionDocument={{
+          $schema: 'http://json-schema.org/draft-07/schema#',
+          title: 'Todo',
+          type: 'object',
+          properties: {
+            id: { type: 'integer' },
+            title: { type: 'string' },
+            assignee: { $ref: '#/$defs/User' },
+          },
+          $defs: {
+            User: {
+              title: 'User',
+              type: 'object',
+              properties: {
+                id: { type: 'integer' },
+                name: { type: 'string' },
+              },
+            },
+          },
+        }}
+      />
+    </div>
+  );
+}
+
+export default App;
+```
+
+You can also load a schema from a URL with `schemaDescriptionUrl`.
+
 ## Configuration
 
-See [Elements Configuration Options](elements-options.md).
+See [Elements Configuration Options](elements-options.md) for OpenAPI (`API`) props, and [JsonSchema Configuration Options](json-schema-options.md) for JSON Schema (`JsonSchema`) props.
 
 ## Examples
 

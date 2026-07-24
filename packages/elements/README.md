@@ -3,7 +3,7 @@
 
 # @stoplight/elements
 
-Elements is a collection of UI components for displaying beautiful developer documentation from any OpenAPI document.
+Elements is a collection of UI components for displaying beautiful developer documentation from OpenAPI and JSON Schema documents.
 ## Documentation
 
 Visit our **[Documentation](https://meta.stoplight.io/docs/elements)** for getting starting, guides and demos.

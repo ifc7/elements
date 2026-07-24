@@ -1,6 +1,6 @@
 import { createElementClass } from '@stoplight/elements-core';
 
-import { API } from '../index';
+import { API, JsonSchema } from '../index';
 
 export const ApiElement = createElementClass(API, {
   apiDescriptionUrl: { type: 'string', defaultValue: '' },
@@ -20,6 +20,21 @@ export const ApiElement = createElementClass(API, {
   logo: { type: 'string' },
   tryItCredentialsPolicy: { type: 'string' },
   tryItCorsProxy: { type: 'string' },
+  maxRefDepth: { type: 'number' },
+  renderExtensionAddon: { type: 'function' },
+  outerRouter: { type: 'boolean' },
+});
+
+export const JsonSchemaElement = createElementClass(JsonSchema, {
+  schemaDescriptionUrl: { type: 'string', defaultValue: '' },
+  schemaDescriptionDocument: { type: 'string', defaultValue: '' },
+  basePath: { type: 'string' },
+  staticRouterPath: { type: 'string' },
+  router: { type: 'string' },
+  layout: { type: 'string' },
+  hideInternal: { type: 'boolean' },
+  hideExport: { type: 'boolean' },
+  logo: { type: 'string' },
   maxRefDepth: { type: 'number' },
   renderExtensionAddon: { type: 'function' },
   outerRouter: { type: 'boolean' },

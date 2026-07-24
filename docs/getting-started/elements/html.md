@@ -2,7 +2,12 @@
 
 Setting up Elements is a case of loading up some JavaScript and CSS and embedding a Web Component (custom HTML) into the HTML of your new or existing developer portal. This should work anywhere custom HTML can be embedded and this approach is supported by [pretty much all modern browsers](https://caniuse.com/custom-elementsv1).
 
-For now, the only Web component in the Elements package is `<elements-api/>`, which displays API reference documentation for your OpenAPI. Check out the demo for a live example: https://elements-demo.stoplight.io.
+For now, Elements ships two web components:
+
+- `<elements-api/>` — API reference documentation for OpenAPI
+- `<elements-json-schema/>` — documentation for standalone JSON Schema documents
+
+Check out the demo for a live OpenAPI example: https://elements-demo.stoplight.io.
 
 ## Usage
 
@@ -20,6 +25,15 @@ For now, the only Web component in the Elements package is `<elements-api/>`, wh
 ```html
 <elements-api
   apiDescriptionUrl="https://raw.githubusercontent.com/stoplightio/studio-demo/master/reference/todos/todo.v1.yaml"
+  router="hash"
+/>
+```
+
+To render a JSON Schema document instead:
+
+```html
+<elements-json-schema
+  schemaDescriptionUrl="https://example.com/schemas/todo.json"
   router="hash"
 />
 ```

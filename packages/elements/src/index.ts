@@ -1,6 +1,10 @@
 export { APIWithStackedLayout } from './components/API/APIWithStackedLayout';
 export type { APIProps } from './containers/API';
 export { API } from './containers/API';
+export type { JsonSchemaProps } from './containers/JsonSchema';
+export { JsonSchema } from './containers/JsonSchema';
 export { useExportDocumentProps } from './hooks/useExportDocumentProps';
+export { transformJsonSchemaToDocumentNode } from './utils/json-schema';
+export type { SchemaDocumentNode } from './utils/json-schema/types';
 export { transformOasToServiceNode } from './utils/oas';
 export type { ServiceNode } from './utils/oas/types';

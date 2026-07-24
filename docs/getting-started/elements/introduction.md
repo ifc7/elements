@@ -5,6 +5,7 @@ Elements provides a component for embedding API reference documentation into any
 Elements supports:
 
 - OpenAPI v2 (Swagger), v3.0, and v3.1
+- Standalone JSON Schema documents (via the `JsonSchema` component)
 - Interactive "try it" (API Console)
 - Beautiful display of complex schemas, requests, and responses
 - Embeddable
