@@ -1,5 +1,5 @@
 {
-  "name": "@stoplight/elements-starter-react",
+  "name": "@ifc7/elements-starter-react",
   "version": "1.0.0",
   "description": "Basic React app with embedded Stoplight Elements",
   "author": "Stoplight <support@stoplight.io>",
@@ -10,7 +10,7 @@
     "serve": "serve -s -l 4200 build"
   },
   "dependencies": {
-    "@stoplight/elements": "^7.0.0",
+    "@ifc7/elements": "^7.0.0",
     "@stoplight/elements-dev-portal": "^1.0.0",
     "react": "^17.0.2",
     "react-router-dom": "^6.28.0"

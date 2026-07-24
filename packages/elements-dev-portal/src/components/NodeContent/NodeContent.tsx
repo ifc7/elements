@@ -7,7 +7,7 @@ import {
   MockingProvider,
   ReferenceResolver,
   RouterTypeContext,
-} from '@stoplight/elements-core';
+} from '@ifc7/elements-core';
 import { CustomComponentMapping } from '@stoplight/markdown-viewer';
 import { dirname, resolve } from '@stoplight/path';
 import { NodeType } from '@stoplight/types';

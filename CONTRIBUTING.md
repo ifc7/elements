@@ -204,8 +204,8 @@ Videos - and in case of failure, screenshots - can be found under the *Artifacts
 Elements is used in the Stoplight Platform, as well as in open source projects. Here is how you (if you are a Stoplight employee) can test integrating Elements locally:
 
 1. Inside of elements root directory, run `yarn build` then `cd packages/elements-core/dist` then `yalc publish`
-2. Copy the yalc published version output to terminal `@stoplight/elements-core@7.2.0`
-3. Go to `packages/ninja`, run `yalc add @stoplight/elements-core@7.2.0` and `yarn install --check-files`
+2. Copy the yalc published version output to terminal `@ifc7/elements-core@7.2.0`
+3. Go to `packages/ninja`, run `yalc add @ifc7/elements-core@7.2.0` and `yarn install --check-files`
 
 ## Release Elements
 

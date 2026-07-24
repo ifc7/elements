@@ -28,7 +28,7 @@ API Reference Documentation has a couple of simple goals:
 
 - Show developers how to move from documentation to code.
 
-API Reference Documentation is the main purpose of the API Component (a.k.a the `elements-api` Web Component, or `import { API } from '@stoplight/elements';`).
+API Reference Documentation is the main purpose of the API Component (a.k.a the `elements-api` Web Component, or `import { API } from '@ifc7/elements';`).
 
 This documentation focuses on all the endpoints (a.k.a "operations") available in an API and helps explain potential input and output values that can be in requests and responses. Some API reference documentation only shows an example, but it's more useful to expand on that and explain not just what those values mean, but what other values could also be valid in various contexts.
 

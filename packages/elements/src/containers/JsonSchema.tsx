@@ -10,8 +10,8 @@ import {
   withQueryClientProvider,
   withRouter,
   withStyles,
-} from '@stoplight/elements-core';
-import { ExtensionAddonRenderer } from '@stoplight/elements-core/components/Docs';
+} from '@ifc7/elements-core';
+import { ExtensionAddonRenderer } from '@ifc7/elements-core/components/Docs';
 import { Box, Flex, Icon } from '@stoplight/mosaic';
 import { flow, isPlainObject } from 'lodash';
 import * as React from 'react';

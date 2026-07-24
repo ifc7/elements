@@ -5,7 +5,7 @@ import {
   resolveUrl,
   TableOfContentsGroup,
   TableOfContentsItem,
-} from '@stoplight/elements-core';
+} from '@ifc7/elements-core';
 import { NodeType } from '@stoplight/types';
 import { JSONSchema7 } from 'json-schema';
 import { defaults } from 'lodash';

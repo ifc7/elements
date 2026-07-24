@@ -1,4 +1,4 @@
-import '@stoplight/elements/styles.min.css';
+import '@ifc7/elements/styles.min.css';
 
 import { StoplightProject } from '@stoplight/elements-dev-portal';
 import React from 'react';

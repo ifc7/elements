@@ -14,8 +14,8 @@ module.exports = {
   resolve: {
     extensions: ['.js', '.jsx', '.ts', '.tsx'],
     alias: {
-      '@stoplight/elements': absoluteElementsPath,
-      '@stoplight/elements-core': absoluteElementsCorePath,
+      '@ifc7/elements': absoluteElementsPath,
+      '@ifc7/elements-core': absoluteElementsCorePath,
       '@stoplight/elements-dev-portal': absoluteElementsDevPortalPath,
     },
     fallback: {

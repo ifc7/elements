@@ -1,4 +1,4 @@
-import { slugify } from '@stoplight/elements-core';
+import { slugify } from '@ifc7/elements-core';
 import {
   Oas2HttpOperationTransformer,
   Oas2HttpServiceTransformer,

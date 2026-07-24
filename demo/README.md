@@ -16,7 +16,7 @@ If you are wanting to troubleshoot the `StoplightProject` component with the dem
 
 1. Set the contents of the index.tsx to the following, replacing/adding properties as needed for your use case:
 ```
-import '@stoplight/elements-core/styles.css';
+import '@ifc7/elements-core/styles.css';
 
 import { StoplightProject } from '@stoplight/elements-dev-portal';
 import { subscribeTheme } from '@stoplight/mosaic';

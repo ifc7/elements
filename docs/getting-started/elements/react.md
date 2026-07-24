@@ -10,7 +10,7 @@ Use the [React App template](https://github.com/stoplightio/cra-template-element
 > To run it with new create-react-app and Webpack 5 check [Polyfills](#Polyfills) section
 
 ```bash
-npx create-react-app@4.0.3 my-dir --template @stoplight/elements
+npx create-react-app@4.0.3 my-dir --template @ifc7/elements
 ```
 
 Then, run `cd my-dir` and `yarn start` to see a basic Elements website in the browser.
@@ -20,17 +20,17 @@ Then, run `cd my-dir` and `yarn start` to see a basic Elements website in the br
 To install Elements Dev Portal in an existing React app, follow these instructions.
 
 
-1. Install the [`@stoplight/elements`](https://www.npmjs.com/package/@stoplight/elements) package with NPM/Yarn.
+1. Install the [`@ifc7/elements`](https://www.npmjs.com/package/@ifc7/elements) package with NPM/Yarn.
 
 ```bash
-yarn add @stoplight/elements
+yarn add @ifc7/elements
 ```
 
 2. In `App.js` import the API component and CSS file from the Elements library.
 
 ```jsx
-import { API } from '@stoplight/elements';
-import '@stoplight/elements/styles.min.css';
+import { API } from '@ifc7/elements';
+import '@ifc7/elements/styles.min.css';
 ```
 
 1. Add the App component to the output of the app.
@@ -47,8 +47,8 @@ import '@stoplight/elements/styles.min.css';
 ```jsx
 import React from 'react';
 
-import { API } from '@stoplight/elements';
-import '@stoplight/elements/styles.min.css';
+import { API } from '@ifc7/elements';
+import '@ifc7/elements/styles.min.css';
 
 
 function App() {
@@ -81,8 +81,8 @@ Elements can also render standalone JSON Schema documents with the `JsonSchema` 
 ```jsx
 import React from 'react';
 
-import { JsonSchema } from '@stoplight/elements';
-import '@stoplight/elements/styles.min.css';
+import { JsonSchema } from '@ifc7/elements';
+import '@ifc7/elements/styles.min.css';
 
 function App() {
   return (
@@ -135,7 +135,7 @@ See [Elements Configuration Options](elements-options.md) for OpenAPI (`API`) pr
 <!-- title: React Component with API Description Provided Directly -->
 
 ```jsx
-import { API } from "@stoplight/elements";
+import { API } from "@ifc7/elements";
 
 const apiDescriptionDocument = {
   openapi: '3.1.0',

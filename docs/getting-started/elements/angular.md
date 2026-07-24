@@ -7,7 +7,7 @@ Learn how to get started with Elements in an Angular project.
 First, install the Elements library.
 
 ```bash
-yarn add @stoplight/elements
+yarn add @ifc7/elements
 ```
 
 Add the Elements CSS and JavaScript bundles to your Angular config.
@@ -25,11 +25,11 @@ Add the Elements CSS and JavaScript bundles to your Angular config.
             // ...
             "styles": [
               // ...
-              "node_modules/@stoplight/elements/styles.min.css"
+              "node_modules/@ifc7/elements/styles.min.css"
             ],
             "scripts": [
               // ...
-              "node_modules/@stoplight/elements/web-components.min.js"
+              "node_modules/@ifc7/elements/web-components.min.js"
             ]
           }
         }

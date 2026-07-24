@@ -1,5 +1,5 @@
-import { Docs, ExportButtonProps } from '@stoplight/elements-core';
-import { ExtensionAddonRenderer } from '@stoplight/elements-core/components/Docs';
+import { Docs, ExportButtonProps } from '@ifc7/elements-core';
+import { ExtensionAddonRenderer } from '@ifc7/elements-core/components/Docs';
 import { Box, Flex, Heading } from '@stoplight/mosaic';
 import { NodeType } from '@stoplight/types';
 import * as React from 'react';

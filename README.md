@@ -51,11 +51,11 @@ The examples will hopefully help show Elements working in close to real world si
 ### React Component
 
 ```bash
-$ npm install @stoplight/elements
+$ npm install @ifc7/elements
 ```
 
 ```js
-import { API } from "@stoplight/elements";
+import { API } from "@ifc7/elements";
 
 <API
   apiDescriptionUrl="https://api.apis.guru/v2/specs/github.com/1.1.4/openapi.yaml"
@@ -74,8 +74,8 @@ For more information on using Elements as a React component, head over to our [R
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>Elements in HTML</title>
     <!-- Embed elements Elements via Web Component -->
-    <script src="https://unpkg.com/@stoplight/elements/web-components.min.js"></script>
-    <link rel="stylesheet" href="https://unpkg.com/@stoplight/elements/styles.min.css">
+    <script src="https://unpkg.com/@ifc7/elements/web-components.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/@ifc7/elements/styles.min.css">
   </head>
   <body>
 
@@ -166,8 +166,8 @@ If you would like to thank us for creating Elements, we ask that you [**buy the 
 [elements_landing_page]: https://elements-demo.stoplight.io?utm_source=github&utm_medium=elements&utm_campaign=readme
 [circle_ci]: https://circleci.com/gh/stoplightio/elements
 [circle_ci_image]: https://img.shields.io/circleci/build/github/stoplightio/elements/main
-[npm]: https://www.npmjs.com/package/@stoplight/elements
-[npm_image]: https://img.shields.io/npm/dw/@stoplight/elements?color=blue
+[npm]: https://www.npmjs.com/package/@ifc7/elements
+[npm_image]: https://img.shields.io/npm/dw/@ifc7/elements?color=blue
 [stoplight_forest]: https://ecologi.com/stoplightinc
 
 <img referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=e0230c47-5810-4815-807b-15379323ff1b&page=README.md" />

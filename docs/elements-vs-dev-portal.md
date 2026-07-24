@@ -3,7 +3,7 @@
 Elements is a collection of components that can be used to build beautiful API documentation. These components are split
 across two different packages:
 
-- `@stoplight/elements` - Elements is home to the API component. It can be used to render documentation for a single OpenAPI document.
+- `@ifc7/elements` - Elements is home to the API component. It can be used to render documentation for a single OpenAPI document.
 - `@stoplight/elements-dev-portal` - Elements Dev Portal contains the Stoplight project, the Search component, and a variety of lower-level utilities to help you put together a developer portal. You can use it to combine how-to documentation (Markdown articles) and API reference documentation into a complete portal.
 
 These components are available as Web components and React components, which allows you to use them pretty much anywhere.

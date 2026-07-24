@@ -8,7 +8,7 @@ import {
   SidebarLayout,
   useRouter,
   withStyles,
-} from '@stoplight/elements-core';
+} from '@ifc7/elements-core';
 import * as React from 'react';
 import {
   Link,

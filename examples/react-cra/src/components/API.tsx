@@ -1,6 +1,6 @@
-import '@stoplight/elements/styles.min.css';
+import '@ifc7/elements/styles.min.css';
 
-import { API } from '@stoplight/elements';
+import { API } from '@ifc7/elements';
 import React from 'react';
 
 export const StoplightAPI: React.FC = () => {

@@ -1,6 +1,6 @@
-import '@stoplight/elements-core/styles.css';
+import '@ifc7/elements-core/styles.css';
 
-import { API } from '@stoplight/elements';
+import { API } from '@ifc7/elements';
 import { Box } from '@stoplight/mosaic';
 import React, { useContext } from 'react';
 

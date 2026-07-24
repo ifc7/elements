@@ -1,17 +1,17 @@
 {
-  "name": "@stoplight/elements-core",
-  "version": "9.0.24",
+  "name": "@ifc7/elements-core",
+  "version": "9.1.0",
   "sideEffects": [
     "web-components.min.js",
     "src/web-components/**",
     "**/*.css"
   ],
-  "homepage": "https://github.com/stoplightio/elements",
-  "bugs": "https://github.com/stoplightio/elements/issues",
+  "homepage": "https://github.com/ifc7/elements",
+  "bugs": "https://github.com/ifc7/elements/issues",
   "author": "Stoplight <support@stoplight.io>",
   "repository": {
     "type": "git",
-    "url": "https://github.com/stoplightio/elements"
+    "url": "https://github.com/ifc7/elements"
   },
   "license": "Apache-2.0",
   "type": "commonjs",
@@ -117,7 +117,8 @@
     "style-loader": "^3.3.3"
   },
   "publishConfig": {
-    "directory": "dist"
+    "directory": "dist",
+    "access": "public"
   },
   "release": {
     "extends": "@stoplight/scripts/release"

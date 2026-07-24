@@ -5,8 +5,8 @@ import {
   HttpMethodColors,
   ParsedDocs,
   TryItWithRequestSamples,
-} from '@stoplight/elements-core';
-import { ExtensionAddonRenderer } from '@stoplight/elements-core/components/Docs';
+} from '@ifc7/elements-core';
+import { ExtensionAddonRenderer } from '@ifc7/elements-core/components/Docs';
 import { Box, Flex, Heading, Icon, Tab, TabList, TabPanel, TabPanels, Tabs } from '@stoplight/mosaic';
 import { HttpMethod, NodeType } from '@stoplight/types';
 import cn from 'classnames';

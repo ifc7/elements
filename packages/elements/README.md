@@ -1,7 +1,7 @@
 [![docs](https://img.shields.io/badge/API%20Docs-site-green.svg?style=flat-square)](https://meta.stoplight.io/docs/elements)
-[![license](https://img.shields.io/npm/l/@stoplight/elements?style=flat-square)](./LICENSE)
+[![license](https://img.shields.io/npm/l/@ifc7/elements?style=flat-square)](./LICENSE)
 
-# @stoplight/elements
+# @ifc7/elements
 
 Elements is a collection of UI components for displaying beautiful developer documentation from OpenAPI and JSON Schema documents.
 ## Documentation
