@@ -4,7 +4,7 @@ import type { Dictionary } from '@stoplight/types';
 import * as React from 'react';
 import { useContext } from 'react';
 
-import { defaultResolver, ReferenceResolver } from '../utils/ref-resolving/ReferenceResolver';
+import { defaultResolver, ExternalDocuments, ReferenceResolver } from '../utils/ref-resolving/ReferenceResolver';
 import { createResolvedObject } from '../utils/ref-resolving/resolvedObject';
 
 const translatedObjectSymbol = Symbol('TranslatedObject');
@@ -24,6 +24,8 @@ type InlineRefResolverProviderProps = {
   document?: unknown;
   resolver?: ReferenceResolver;
   maxRefDepth?: number;
+  /** Documents referenced by absolute URL (e.g. other interfaces on a hub), keyed by URL without fragment. */
+  externalDocuments?: ExternalDocuments;
 };
 
 /**
@@ -34,12 +36,13 @@ export const InlineRefResolverProvider: React.FC<InlineRefResolverProviderProps>
   document: maybeDocument,
   resolver,
   maxRefDepth,
+  externalDocuments,
 }) => {
   const document = isPlainObject(maybeDocument) ? maybeDocument : undefined;
 
   const computedResolver = React.useMemo(
-    () => resolver || (document !== undefined ? defaultResolver(document) : undefined),
-    [document, resolver],
+    () => resolver || (document !== undefined ? defaultResolver(document, externalDocuments) : undefined),
+    [document, resolver, externalDocuments],
   );
 
   return (

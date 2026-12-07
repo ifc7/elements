@@ -162,6 +162,8 @@ export interface DocsProps extends BaseDocsProps {
   useNodeForRefResolving?: boolean;
   refResolver?: ReferenceResolver;
   maxRefDepth?: number;
+  /** Documents referenced by absolute URL (e.g. other hub interfaces), keyed by URL without fragment. */
+  externalDocuments?: Record<string, unknown>;
 }
 
 export interface DocsComponentProps<T = unknown> extends BaseDocsProps {
@@ -178,6 +180,7 @@ export const Docs = React.memo<DocsProps>(
     useNodeForRefResolving = false,
     refResolver,
     maxRefDepth,
+    externalDocuments,
     nodeHasChanged,
     renderExtensionAddon,
     ...commonProps
@@ -193,7 +196,12 @@ export const Docs = React.memo<DocsProps>(
 
     if (useNodeForRefResolving) {
       elem = (
-        <InlineRefResolverProvider document={parsedNode.data} resolver={refResolver} maxRefDepth={maxRefDepth}>
+        <InlineRefResolverProvider
+          document={parsedNode.data}
+          resolver={refResolver}
+          maxRefDepth={maxRefDepth}
+          externalDocuments={externalDocuments}
+        >
           {elem}
         </InlineRefResolverProvider>
       );

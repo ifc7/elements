@@ -180,4 +180,24 @@ describe('InlineRefResolver', () => {
       );
     });
   });
+
+  describe('hub URL refs', () => {
+    it('resolves a schema field ref to another interface via externalDocuments', () => {
+      const url = 'https://dev.ifc7.dev/i/quickship-inc/schemas';
+      const externalDocuments = { [url]: { $defs: { ShipmentStatus: { type: 'string', enum: ['new'] } } } };
+      const document = {};
+      const wrapper: React.FC = ({ children }) => (
+        <InlineRefResolverProvider document={document} externalDocuments={externalDocuments}>
+          {children}
+        </InlineRefResolverProvider>
+      );
+      const { result } = renderHook(() => useSchemaInlineRefResolver(), { wrapper });
+
+      const [resolve] = result.current;
+      expect(resolve({ source: url, pointer: '#/$defs/ShipmentStatus' }, null, document)).toEqual({
+        type: 'string',
+        enum: ['new'],
+      });
+    });
+  });
 });

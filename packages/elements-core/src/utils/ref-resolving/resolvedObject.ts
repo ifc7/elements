@@ -1,7 +1,7 @@
 import { hasRef } from '@stoplight/json';
 import { isArray, isPlainObject } from 'lodash';
 
-import { defaultResolver, ReferenceResolver } from './ReferenceResolver';
+import { defaultResolver, parseRef, ReferenceResolver } from './ReferenceResolver';
 
 const originalObjectSymbol = Symbol('OriginalObject');
 
@@ -40,7 +40,7 @@ const recursivelyCreateResolvedObject = (
       if (isReference(value)) {
         try {
           resolvedValue = mergedOptions.resolver(
-            { pointer: value.$ref, source: null },
+            parseRef(value.$ref),
             newPropertyPath,
             rootCurrentObject,
           );

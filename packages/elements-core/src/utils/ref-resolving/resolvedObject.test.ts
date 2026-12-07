@@ -1,3 +1,4 @@
+import { defaultResolver } from './ReferenceResolver';
 import { createResolvedObject, getOriginalObject } from './resolvedObject';
 
 describe('createResolvedObject', () => {
@@ -411,5 +412,34 @@ describe('createResolvedObject', () => {
     const resolvedObject = getOriginalObject(originalObject);
 
     expect(resolvedObject).toEqual(filteredObject);
+  });
+});
+
+describe('createResolvedObject with absolute URL refs', () => {
+  const url = 'https://dev.ifc7.dev/i/quickship-inc/schemas';
+  const externalDocuments = {
+    [url]: {
+      $defs: {
+        Shipment: { type: 'object', properties: { status: { $ref: '#/$defs/ShipmentStatus' } } },
+        ShipmentStatus: { type: 'string', enum: ['new', 'sent'] },
+      },
+    },
+  };
+
+  it('resolves a hub URL ref, including refs inside the external document', () => {
+    const doc = { schema: { $ref: `${url}#/$defs/Shipment` } };
+    const resolved = createResolvedObject(doc, {
+      resolver: defaultResolver(doc, externalDocuments),
+    }) as any;
+
+    expect(resolved.schema.properties.status).toEqual({ type: 'string', enum: ['new', 'sent'] });
+  });
+
+  it('reports an error for an unavailable interface, leaving `#/` refs working', () => {
+    const doc = { a: { $ref: `${url}#/$defs/Shipment` }, b: { $ref: '#/x' }, x: 1 };
+    const resolved = createResolvedObject(doc) as any;
+
+    expect(resolved.a.$error).toContain('not available');
+    expect(resolved.b).toBe(1);
   });
 });

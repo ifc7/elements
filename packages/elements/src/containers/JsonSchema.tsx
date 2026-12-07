@@ -74,6 +74,8 @@ export interface CommonJsonSchemaProps extends RoutingProps {
    * @default undefined
    */
   maxRefDepth?: number;
+  /** Documents referenced by absolute URL (e.g. other hub interfaces), keyed by URL without fragment. */
+  externalDocuments?: Record<string, unknown>;
 
   /**
    * Allows to define renderers for vendor extensions
@@ -95,6 +97,7 @@ export const JsonSchemaImpl: React.FC<JsonSchemaProps> = props => {
     hideInternal,
     hideExport,
     maxRefDepth,
+    externalDocuments,
     renderExtensionAddon,
     basePath,
     outerRouter = false,
@@ -122,8 +125,7 @@ export const JsonSchemaImpl: React.FC<JsonSchemaProps> = props => {
   const bundledDocument = useBundleRefsIntoDocument(parsedDocument, { baseUrl: schemaDescriptionUrl });
   const documentNode = React.useMemo(() => transformJsonSchemaToDocumentNode(bundledDocument), [bundledDocument]);
   const exportProps = useExportDocumentProps({ originalDocument: document, bundledDocument });
-  const hasInvalidSchemaDocument =
-    parsedDocument !== '' && parsedDocument != null && !isPlainObject(parsedDocument);
+  const hasInvalidSchemaDocument = parsedDocument !== '' && parsedDocument != null && !isPlainObject(parsedDocument);
 
   if (error) {
     return (
@@ -157,7 +159,11 @@ export const JsonSchemaImpl: React.FC<JsonSchemaProps> = props => {
   }
 
   return (
-    <InlineRefResolverProvider document={parsedDocument} maxRefDepth={maxRefDepth}>
+    <InlineRefResolverProvider
+      document={parsedDocument}
+      maxRefDepth={maxRefDepth}
+      externalDocuments={externalDocuments}
+    >
       {layout === 'stacked' && (
         <JsonSchemaWithStackedLayout
           documentNode={documentNode}
