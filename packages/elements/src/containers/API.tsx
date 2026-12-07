@@ -117,6 +117,8 @@ export interface CommonAPIProps extends RoutingProps {
    * @default undefined
    */
   maxRefDepth?: number;
+  /** Documents referenced by absolute URL (e.g. other hub interfaces), keyed by URL without fragment. */
+  externalDocuments?: Record<string, unknown>;
 
   /**
    * Allows to define renderers for vendor extensions
@@ -146,6 +148,7 @@ export const APIImpl: React.FC<APIProps> = props => {
     tryItCredentialsPolicy,
     tryItCorsProxy,
     maxRefDepth,
+    externalDocuments,
     renderExtensionAddon,
     basePath,
     outerRouter = false,
@@ -206,7 +209,11 @@ export const APIImpl: React.FC<APIProps> = props => {
   }
 
   return (
-    <InlineRefResolverProvider document={parsedDocument} maxRefDepth={maxRefDepth}>
+    <InlineRefResolverProvider
+      document={parsedDocument}
+      maxRefDepth={maxRefDepth}
+      externalDocuments={externalDocuments}
+    >
       {layout === 'stacked' && (
         <APIWithStackedLayout
           serviceNode={serviceNode}

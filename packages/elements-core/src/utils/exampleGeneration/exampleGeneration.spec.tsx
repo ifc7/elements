@@ -1,6 +1,8 @@
 import * as Sampler from '@stoplight/json-schema-sampler';
 import { JSONSchema7 } from 'json-schema';
 
+import { createResolvedObject } from '../ref-resolving/resolvedObject';
+import { defaultResolver } from '../ref-resolving/ReferenceResolver';
 import { generateExampleFromMediaTypeContent, generateExamplesFromJsonSchema } from './exampleGeneration';
 
 const modelWithNoExamples: JSONSchema7 = require('../../__fixtures__/models/model-with-no-examples.json');
@@ -104,5 +106,30 @@ describe('generateExampleFromMediaTypeContent', () => {
     const parsed = JSON.parse(example);
     expect(parsed).toHaveProperty('id');
     expect(parsed).toHaveProperty('name');
+  });
+});
+
+describe('generateExampleFromMediaTypeContent with hub URL refs', () => {
+  it('generates an example for a schema referencing another interface by URL', () => {
+    const url = 'https://dev.ifc7.dev/i/quickship-inc/schemas';
+    const externalDocuments = {
+      [url]: {
+        $defs: {
+          Shipment: {
+            type: 'object',
+            required: ['status'],
+            properties: { status: { $ref: '#/$defs/ShipmentStatus' } },
+          },
+          ShipmentStatus: { type: 'string', enum: ['pending'] },
+        },
+      },
+    };
+    const document = { schema: { $ref: `${url}#/$defs/Shipment` } };
+    const resolved = createResolvedObject(document, { resolver: defaultResolver(document, externalDocuments) }) as any;
+
+    const example = generateExampleFromMediaTypeContent({ schema: resolved.schema } as any, document);
+
+    expect(example).not.toContain('cannot be created');
+    expect(JSON.parse(example)).toEqual({ status: 'pending' });
   });
 });

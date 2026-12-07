@@ -21,6 +21,7 @@ export const ApiElement = createElementClass(API, {
   tryItCredentialsPolicy: { type: 'string' },
   tryItCorsProxy: { type: 'string' },
   maxRefDepth: { type: 'number' },
+  externalDocuments: { type: 'object', defaultValue: {} },
   renderExtensionAddon: { type: 'function' },
   outerRouter: { type: 'boolean' },
 });
@@ -36,6 +37,7 @@ export const JsonSchemaElement = createElementClass(JsonSchema, {
   hideExport: { type: 'boolean' },
   logo: { type: 'string' },
   maxRefDepth: { type: 'number' },
+  externalDocuments: { type: 'object', defaultValue: {} },
   renderExtensionAddon: { type: 'function' },
   outerRouter: { type: 'boolean' },
 });
