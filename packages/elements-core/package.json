@@ -1,6 +1,6 @@
 {
   "name": "@ifc7/elements-core",
-  "version": "9.1.1",
+  "version": "9.1.2",
   "sideEffects": [
     "web-components.min.js",
     "src/web-components/**",
